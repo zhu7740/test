@@ -1,0 +1,10 @@
+Objects/
+Listings/
+*.uvgui.*
+*.bak
+*.hex
+*.lst
+*.o
+*.d
+*.crf
+*.lnp
