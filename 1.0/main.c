@@ -17,6 +17,7 @@
 #include <REGX52.H>
 #include "sensor.h"
 #include "timer0.h"
+#include "LCD1602.h"
 
 
 sbit PWMA = P1^0;
@@ -32,6 +33,7 @@ unsigned char sensor_state;
 void main(void)
 {
 	Timer0Init();
+	LCD_Init();
 	PWMA=1;
 	AIN2=1;
 	AIN1=0;
@@ -42,7 +44,7 @@ void main(void)
     while(1)
 	{
 		STBY=1;
-	    if (sensor_state==30){
+	    if (sensor_state==31){
 			AIN1=0;
 			AIN2=0;
 			BIN1=1;
@@ -55,7 +57,9 @@ void main(void)
 			BIN1=0;
 		    BIN2=0;
 		}
+		LCD_ShowNum(1,1,sensor_state,2);
 	}
+	
 }
 
 void Timer0_Routine() interrupt 1
@@ -63,4 +67,5 @@ void Timer0_Routine() interrupt 1
 	TL0 = 0x66;
 	TH0 = 0xFC;	
 	sensor_state=Sensor();
+	
 }

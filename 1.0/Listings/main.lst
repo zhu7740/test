@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   MAIN                                                                  12/25/2026 21:36:20 PAGE 1   
+C51 COMPILER V9.54   MAIN                                                                  12/25/2026 22:05:49 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
@@ -27,59 +27,64 @@ line level    source
   17          #include <REGX52.H>
   18          #include "sensor.h"
   19          #include "timer0.h"
-  20          
+  20          #include "LCD1602.h"
   21          
-  22          sbit PWMA = P1^0;
-  23          sbit AIN2 = P1^1;
-  24          sbit AIN1 = P1^2;
-  25          sbit STBY = P1^3;
-  26          sbit BIN1 = P1^4;
-  27          sbit BIN2 = P1^5;
-  28          sbit PWMB = P1^6;
-  29          
-  30          unsigned char sensor_state;
-  31          
-  32          void main(void)
-  33          {
-  34   1              Timer0Init();
-  35   1              PWMA=1;
-  36   1              AIN2=1;
-  37   1              AIN1=0;
-  38   1              STBY=1;
-  39   1              BIN1=1;
-  40   1              BIN2=0;
-  41   1              PWMB=1;
-  42   1          while(1)
-  43   1              {
-  44   2                      STBY=1;
-  45   2                  if (sensor_state==30){
-  46   3                              AIN1=0;
-  47   3                              AIN2=0;
-  48   3                              BIN1=1;
-  49   3                          BIN2=0;
-  50   3                              
-  51   3                      }
-  52   2                      if (sensor_state==0){
-  53   3                              AIN1=1;
-  54   3                              AIN2=0;
-C51 COMPILER V9.54   MAIN                                                                  12/25/2026 21:36:20 PAGE 2   
+  22          
+  23          sbit PWMA = P1^0;
+  24          sbit AIN2 = P1^1;
+  25          sbit AIN1 = P1^2;
+  26          sbit STBY = P1^3;
+  27          sbit BIN1 = P1^4;
+  28          sbit BIN2 = P1^5;
+  29          sbit PWMB = P1^6;
+  30          
+  31          unsigned char sensor_state;
+  32          
+  33          void main(void)
+  34          {
+  35   1              Timer0Init();
+  36   1              LCD_Init();
+  37   1              PWMA=1;
+  38   1              AIN2=1;
+  39   1              AIN1=0;
+  40   1              STBY=1;
+  41   1              BIN1=1;
+  42   1              BIN2=0;
+  43   1              PWMB=1;
+  44   1          while(1)
+  45   1              {
+  46   2                      STBY=1;
+  47   2                  if (sensor_state==31){
+  48   3                              AIN1=0;
+  49   3                              AIN2=0;
+  50   3                              BIN1=1;
+  51   3                          BIN2=0;
+  52   3                              
+  53   3                      }
+  54   2                      if (sensor_state==0){
+C51 COMPILER V9.54   MAIN                                                                  12/25/2026 22:05:49 PAGE 2   
 
-  55   3                              BIN1=0;
-  56   3                          BIN2=0;
-  57   3                      }
-  58   2              }
-  59   1      }
-  60          
-  61          void Timer0_Routine() interrupt 1
-  62          {
-  63   1              TL0 = 0x66;
-  64   1              TH0 = 0xFC;     
-  65   1              sensor_state=Sensor();
-  66   1      }
+  55   3                              AIN1=1;
+  56   3                              AIN2=0;
+  57   3                              BIN1=0;
+  58   3                          BIN2=0;
+  59   3                      }
+  60   2                      LCD_ShowNum(1,1,sensor_state,2);
+  61   2              }
+  62   1              
+  63   1      }
+  64          
+  65          void Timer0_Routine() interrupt 1
+  66          {
+  67   1              TL0 = 0x66;
+  68   1              TH0 = 0xFC;     
+  69   1              sensor_state=Sensor();
+  70   1              
+  71   1      }
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    113    ----
+   CODE SIZE        =    131    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----

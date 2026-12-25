@@ -1,6 +1,7 @@
 ".\Objects\main.obj",
 ".\Objects\Delay.obj",
 ".\Objects\timer0.obj",
-".\Objects\sensor.obj" 
+".\Objects\sensor.obj",
+".\Objects\LCD1602.obj" 
 TO ".\Objects\main" 
 PRINT(".\Listings\main.m51") RAMSIZE(256) 
