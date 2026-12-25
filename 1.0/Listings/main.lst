@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   MAIN                                                                  12/25/2026 22:05:49 PAGE 1   
+C51 COMPILER V9.54   MAIN                                                                  12/26/2026 00:36:46 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
@@ -28,70 +28,93 @@ line level    source
   18          #include "sensor.h"
   19          #include "timer0.h"
   20          #include "LCD1602.h"
-  21          
-  22          
-  23          sbit PWMA = P1^0;
-  24          sbit AIN2 = P1^1;
-  25          sbit AIN1 = P1^2;
+  21          #include "Delay.h"
+  22          #include "keyplus.h"
+  23          #include "ngine.h"
+*** WARNING C318 IN LINE 23 OF main.c: can't open file 'ngine.h'
+  24          
+  25          sbit PWMA = P1^0;
   26          sbit STBY = P1^3;
-  27          sbit BIN1 = P1^4;
-  28          sbit BIN2 = P1^5;
-  29          sbit PWMB = P1^6;
-  30          
-  31          unsigned char sensor_state;
-  32          
-  33          void main(void)
-  34          {
-  35   1              Timer0Init();
-  36   1              LCD_Init();
-  37   1              PWMA=1;
-  38   1              AIN2=1;
-  39   1              AIN1=0;
-  40   1              STBY=1;
-  41   1              BIN1=1;
-  42   1              BIN2=0;
-  43   1              PWMB=1;
-  44   1          while(1)
-  45   1              {
-  46   2                      STBY=1;
-  47   2                  if (sensor_state==31){
-  48   3                              AIN1=0;
-  49   3                              AIN2=0;
-  50   3                              BIN1=1;
-  51   3                          BIN2=0;
-  52   3                              
-  53   3                      }
-  54   2                      if (sensor_state==0){
-C51 COMPILER V9.54   MAIN                                                                  12/25/2026 22:05:49 PAGE 2   
+  27          sbit PWMB = P1^6;
+  28          
+  29          unsigned char sensor_state;
+  30          unsigned char pwma=100,pwmb=100;
+  31          
+  32          void main(void)
+  33          {
+  34   1              Timer0Init();
+  35   1              LCD_Init();
+  36   1              STBY=1;//发动机使能引脚
+  37   1              move_left();
+*** WARNING C206 IN LINE 37 OF main.c: 'move_left': missing function-prototype
+  38   1              move_right();
+*** WARNING C206 IN LINE 38 OF main.c: 'move_right': missing function-prototype
+  39   1          while(1)
+  40   1              {
+  41   2                  if (a[0]==1||a[0]==2){
+  42   3                              pwma++;
+  43   3                              a[0]=0;
+  44   3                      }
+  45   2                      if (a[1]==1||a[1]==2){
+  46   3                              pwma--;
+  47   3                              a[1]=0;
+  48   3                      }
+  49   2                      if (a[2]==1||a[2]==2){
+  50   3                              pwmb++;
+  51   3                              a[2]=0;
+C51 COMPILER V9.54   MAIN                                                                  12/26/2026 00:36:46 PAGE 2   
 
-  55   3                              AIN1=1;
-  56   3                              AIN2=0;
-  57   3                              BIN1=0;
-  58   3                          BIN2=0;
-  59   3                      }
-  60   2                      LCD_ShowNum(1,1,sensor_state,2);
-  61   2              }
-  62   1              
-  63   1      }
-  64          
-  65          void Timer0_Routine() interrupt 1
-  66          {
-  67   1              TL0 = 0x66;
-  68   1              TH0 = 0xFC;     
-  69   1              sensor_state=Sensor();
-  70   1              
-  71   1      }
+  52   3                      }       
+  53   2                      if (a[3]==1||a[3]==2){
+  54   3                              pwmb--;
+  55   3                              a[3]=0;
+  56   3                      }
+  57   2                      LCD_ShowNum(1,1,sensor_state,2);
+  58   2                      LCD_ShowNum(1,4,a[0],1);
+  59   2                      LCD_ShowNum(1,5,a[1],1);
+  60   2                      LCD_ShowNum(1,6,a[2],1);
+  61   2                      LCD_ShowNum(1,7,a[3],1);
+  62   2                      LCD_ShowNum(2,1,pwma,3);
+  63   2                      LCD_ShowNum(2,5,pwmb,3);
+  64   2              }
+  65   1              
+  66   1      }
+  67          
+  68          void Timer0_Routine() interrupt 1
+  69          {
+  70   1              static unsigned char pwma_cnt,pwmb_cnt;
+  71   1              TL0 = 0x66;
+  72   1              TH0 = 0xFC;     
+  73   1              sensor_state=Sensor();
+  74   1              Keyplus();
+  75   1              
+  76   1              pwma_cnt=(pwma_cnt+1)%100;
+  77   1              pwmb_cnt=(pwmb_cnt+1)%100;
+  78   1              
+  79   1              if (pwma_cnt<pwma){
+  80   2                  PWMA=1;
+  81   2              }
+  82   1              else{
+  83   2                      PWMA=0;
+  84   2              }
+  85   1              if (pwmb_cnt<pwmb){
+  86   2                  PWMB=1;
+  87   2              }
+  88   1              else{
+  89   2                      PWMB=0;
+  90   2              }
+  91   1      }
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-   CODE SIZE        =    131    ----
+   CODE SIZE        =    320    ----
    CONSTANT SIZE    =   ----    ----
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----
-   DATA SIZE        =      1    ----
+   DATA SIZE        =      5    ----
    IDATA SIZE       =   ----    ----
    BIT SIZE         =   ----    ----
 END OF MODULE INFORMATION.
 
 
-C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
+C51 COMPILATION COMPLETE.  3 WARNING(S),  0 ERROR(S)

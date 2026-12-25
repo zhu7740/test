@@ -409,6 +409,26 @@
               <FileType>5</FileType>
               <FilePath>.\LCD1602.h</FilePath>
             </File>
+            <File>
+              <FileName>keyplus.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\keyplus.c</FilePath>
+            </File>
+            <File>
+              <FileName>keyplus.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\keyplus.h</FilePath>
+            </File>
+            <File>
+              <FileName>engine.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\engine.c</FilePath>
+            </File>
+            <File>
+              <FileName>engine.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\engine.h</FilePath>
+            </File>
           </Files>
         </Group>
       </Groups>

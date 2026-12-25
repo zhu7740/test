@@ -1,5 +1,5 @@
-#ifndef __KEYPLUS_H__
-#define __KEYPLUS_H__
+#ifndef __SENSOR_H__
+#define __SENSOR_H__
 
 unsigned char Sensor(void);
 

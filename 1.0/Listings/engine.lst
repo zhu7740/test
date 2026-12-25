@@ -1,0 +1,72 @@
+C51 COMPILER V9.54   ENGINE                                                                12/26/2026 00:36:46 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE ENGINE
+OBJECT MODULE PLACED IN .\Objects\engine.obj
+COMPILER INVOKED BY: D:\bc\keil\C51\BIN\C51.EXE engine.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\en
+                    -gine.lst) OBJECT(.\Objects\engine.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          
+   3          sbit AIN2 = P1^1;
+   4          sbit AIN1 = P1^2;
+   5          sbit BIN1 = P1^4;
+   6          sbit BIN2 = P1^5;
+   7          
+   8          void move_left(void){
+   9   1              AIN1=0;
+  10   1              AIN2=1;
+  11   1      }
+  12          
+  13          void unmove_left(void){
+  14   1              AIN1=1;
+  15   1              AIN2=0;
+  16   1      }
+  17          
+  18          void stop_left(void){
+  19   1              AIN1=0;
+  20   1              AIN2=0;
+  21   1      }
+  22          
+  23          void stopimm_left(void){
+  24   1              AIN1=1;
+  25   1              AIN2=1;
+  26   1      }
+  27          
+  28          void move_right(void){
+  29   1              BIN1=1;
+  30   1              BIN2=0;
+  31   1      }
+  32          
+  33          void unmove_right(void){
+  34   1              BIN1=0;
+  35   1              BIN2=1;
+  36   1      }
+  37          
+  38          void stop_right(void){
+  39   1              BIN1=0;
+  40   1              BIN2=0;
+  41   1      }
+  42          
+  43          void stopimm_right(void){
+  44   1              BIN1=1;
+  45   1              BIN2=1;
+  46   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =     40    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+C51 COMPILER V9.54   ENGINE                                                                12/26/2026 00:36:46 PAGE 2   
+
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

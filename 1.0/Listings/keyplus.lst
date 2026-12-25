@@ -1,0 +1,156 @@
+C51 COMPILER V9.54   KEYPLUS                                                               12/26/2026 00:21:51 PAGE 1   
+
+
+C51 COMPILER V9.54, COMPILATION OF MODULE KEYPLUS
+OBJECT MODULE PLACED IN .\Objects\keyplus.obj
+COMPILER INVOKED BY: D:\bc\keil\C51\BIN\C51.EXE keyplus.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\k
+                    -eyplus.lst) OBJECT(.\Objects\keyplus.obj)
+
+line level    source
+
+   1          #include <REGX52.H>
+   2          #include "keyplus.h"
+   3          
+   4          volatile unsigned char a[4];
+   5          
+   6          struct Keyplus{
+   7              unsigned char state;
+   8                  unsigned int ms;
+   9          }key[4];
+  10          
+  11          void  Keyplus(void)
+  12          {
+  13   1              switch (key[0].state){
+  14   2                      case 0:
+  15   2                              if (P3_1==0){
+  16   3                                  key[0].state=1;
+  17   3                                      key[0].ms=0;
+  18   3                              }
+  19   2                              break;
+  20   2                      case 1:
+  21   2                              if (key[0].ms<=250)key[0].ms++;
+  22   2                          if(P3_1==0 && key[0].ms>=20){
+  23   3                                  key[0].state=2;
+  24   3                                      key[0].ms=0;
+  25   3                              }
+  26   2                  else if (P3_1==1){
+  27   3                                  key[0].state=0;
+  28   3                              }       
+  29   2                              break;
+  30   2                  case 2:
+  31   2                              if (key[0].ms<=250)key[0].ms++;
+  32   2                          if (P3_1==1 && key[0].ms<200){
+  33   3                                  a[0]=1;
+  34   3                                      key[0].state=0;
+  35   3                              }
+  36   2                              else if (P3_1==1 && key[0].ms>=200){
+  37   3                                  a[0]=2;
+  38   3                                      key[0].state=0;
+  39   3                              }
+  40   2                              break;
+  41   2          }
+  42   1          switch (key[1].state) {
+  43   2              case 0:
+  44   2                  if (P3_0 == 0) {
+  45   3                      key[1].state = 1;
+  46   3                      key[1].ms = 0;
+  47   3                  }
+  48   2                  break;
+  49   2              case 1:
+  50   2                  if (key[1].ms<=250)key[1].ms++;
+  51   2                  if (P3_0 == 0 && key[1].ms >= 20) {
+  52   3                      key[1].state = 2;
+  53   3                      key[1].ms = 0;
+  54   3                  } else if (P3_0 == 1) {
+C51 COMPILER V9.54   KEYPLUS                                                               12/26/2026 00:21:51 PAGE 2   
+
+  55   3                      key[1].state = 0;
+  56   3                  }
+  57   2                  break;
+  58   2              case 2:
+  59   2                  if (key[1].ms<=250)key[1].ms++;
+  60   2                  if (P3_0 == 1 && key[1].ms < 200) {
+  61   3                      a[1] = 1;
+  62   3                      key[1].state = 0;
+  63   3                  } else if (P3_0 == 1 && key[1].ms >= 200) {
+  64   3                      a[1] = 2;
+  65   3                      key[1].state = 0;
+  66   3                  }
+  67   2                  break;
+  68   2          }
+  69   1      
+  70   1          switch (key[2].state) {
+  71   2              case 0:
+  72   2                  if (P3_2 == 0) {
+  73   3                      key[2].state = 1;
+  74   3                      key[2].ms = 0;
+  75   3                  }
+  76   2                  break;
+  77   2              case 1:
+  78   2                  if (key[2].ms<=250)key[2].ms++;
+  79   2                  if (P3_2 == 0 && key[2].ms >= 20) {
+  80   3                      key[2].state = 2;
+  81   3                      key[2].ms = 0;
+  82   3                  } else if (P3_2 == 1) {
+  83   3                      key[2].state = 0;
+  84   3                  }
+  85   2                  break;
+  86   2              case 2:
+  87   2                  if (key[2].ms<=250)key[2].ms++;
+  88   2                  if (P3_2 == 1 && key[2].ms < 200) {
+  89   3                      a[2] = 1;
+  90   3                      key[2].state = 0;
+  91   3                  } else if (P3_2 == 1 && key[2].ms >= 200) {
+  92   3                      a[2] = 2;
+  93   3                      key[2].state = 0;
+  94   3                  }
+  95   2                  break;
+  96   2          }
+  97   1      
+  98   1          switch (key[3].state) {
+  99   2              case 0:
+ 100   2                  if (P3_3 == 0) {
+ 101   3                      key[3].state = 1;
+ 102   3                      key[3].ms = 0;
+ 103   3                  }
+ 104   2                  break;
+ 105   2              case 1:
+ 106   2                  if (key[3].ms<=250)key[3].ms++;
+ 107   2                  if (P3_3 == 0 && key[3].ms >= 20) {
+ 108   3                      key[3].state = 2;
+ 109   3                      key[3].ms = 0;
+ 110   3                  } else if (P3_3 == 1) {
+ 111   3                      key[3].state = 0;
+ 112   3                  }
+ 113   2                  break;
+ 114   2              case 2:
+ 115   2                  if (key[3].ms<=250)key[3].ms++;
+ 116   2                  if (P3_3 == 1 && key[3].ms < 200) {
+C51 COMPILER V9.54   KEYPLUS                                                               12/26/2026 00:21:51 PAGE 3   
+
+ 117   3                      a[3] = 1;
+ 118   3                      key[3].state = 0;
+ 119   3                  } else if (P3_3 == 1 && key[3].ms >= 200) {
+ 120   3                      a[3] = 2;
+ 121   3                      key[3].state = 0;
+ 122   3                  }
+ 123   2                  break;
+ 124   2          }
+ 125   1      }
+ 126          
+ 127                  
+ 128          
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    504    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =     16    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

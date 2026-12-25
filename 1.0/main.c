@@ -18,54 +18,74 @@
 #include "sensor.h"
 #include "timer0.h"
 #include "LCD1602.h"
-
+#include "Delay.h"
+#include "keyplus.h"
+#include "ngine.h"
 
 sbit PWMA = P1^0;
-sbit AIN2 = P1^1;
-sbit AIN1 = P1^2;
 sbit STBY = P1^3;
-sbit BIN1 = P1^4;
-sbit BIN2 = P1^5;
 sbit PWMB = P1^6;
 
 unsigned char sensor_state;
+unsigned char pwma=100,pwmb=100;
 
 void main(void)
 {
 	Timer0Init();
 	LCD_Init();
-	PWMA=1;
-	AIN2=1;
-	AIN1=0;
-	STBY=1;
-	BIN1=1;
-	BIN2=0;
-	PWMB=1;
+	STBY=1;//发动机使能引脚
+	move_left();
+	move_right();
     while(1)
 	{
-		STBY=1;
-	    if (sensor_state==31){
-			AIN1=0;
-			AIN2=0;
-			BIN1=1;
-		    BIN2=0;
-			
+	    if (a[0]==1||a[0]==2){
+			pwma++;
+			a[0]=0;
 		}
-		if (sensor_state==0){
-			AIN1=1;
-			AIN2=0;
-			BIN1=0;
-		    BIN2=0;
+		if (a[1]==1||a[1]==2){
+			pwma--;
+			a[1]=0;
+		}
+		if (a[2]==1||a[2]==2){
+			pwmb++;
+			a[2]=0;
+		}	
+		if (a[3]==1||a[3]==2){
+			pwmb--;
+			a[3]=0;
 		}
 		LCD_ShowNum(1,1,sensor_state,2);
+		LCD_ShowNum(1,4,a[0],1);
+		LCD_ShowNum(1,5,a[1],1);
+		LCD_ShowNum(1,6,a[2],1);
+		LCD_ShowNum(1,7,a[3],1);
+		LCD_ShowNum(2,1,pwma,3);
+		LCD_ShowNum(2,5,pwmb,3);
 	}
 	
 }
 
 void Timer0_Routine() interrupt 1
 {
+	static unsigned char pwma_cnt,pwmb_cnt;
 	TL0 = 0x66;
 	TH0 = 0xFC;	
 	sensor_state=Sensor();
+	Keyplus();
 	
+	pwma_cnt=(pwma_cnt+1)%100;
+	pwmb_cnt=(pwmb_cnt+1)%100;
+	
+	if (pwma_cnt<pwma){
+	    PWMA=1;
+	}
+	else{
+		PWMA=0;
+	}
+	if (pwmb_cnt<pwmb){
+	    PWMB=1;
+	}
+	else{
+		PWMB=0;
+	}
 }
