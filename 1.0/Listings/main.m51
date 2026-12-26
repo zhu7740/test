@@ -1,4 +1,4 @@
-BL51 BANKED LINKER/LOCATER V6.22                                                        12/26/2026  11:57:04  PAGE 1
+BL51 BANKED LINKER/LOCATER V6.22                                                        12/26/2026  12:55:40  PAGE 1
 
 
 BL51 BANKED LINKER/LOCATER V6.22, INVOKED BY:
@@ -16,7 +16,6 @@ INPUT MODULES INCLUDED:
   .\Objects\engine.obj (ENGINE)
   .\Objects\key.obj (KEY)
   D:\BC\KEIL\C51\LIB\C51S.LIB (?C_STARTUP)
-  D:\BC\KEIL\C51\LIB\C51S.LIB (?C?UIDIV)
   D:\BC\KEIL\C51\LIB\C51S.LIB (?C_INIT)
 
 
@@ -42,28 +41,27 @@ LINK MAP OF MODULE:  .\Objects\main (MAIN)
             CODE    0013H     0005H     UNIT         ?PR?UNMOVE_LEFT?ENGINE
                     0018H     0003H                  *** GAP ***
             CODE    001BH     0003H     ABSOLUTE     
-            CODE    001EH     009DH     UNIT         ?PR?MAIN?MAIN
-            CODE    00BBH     008CH     UNIT         ?C_C51STARTUP
-            CODE    0147H     005BH     UNIT         ?PR?TIMER0_ROUTINE?MAIN
-            CODE    01A2H     0055H     UNIT         ?C?LIB_CODE
-            CODE    01F7H     0046H     UNIT         ?PR?SENSOR?SENSOR
-            CODE    023DH     0037H     UNIT         ?PR?TIMER1_ROUTINE?MAIN
-            CODE    0274H     001AH     UNIT         ?PR?KEY?KEY
-            CODE    028EH     0017H     UNIT         ?PR?TIMER0INIT?TIMER0
-            CODE    02A5H     0015H     UNIT         ?PR?TIMER1INIT?TIMER0
-            CODE    02BAH     0005H     UNIT         ?PR?STOP_LEFT?ENGINE
-            CODE    02BFH     0005H     UNIT         ?PR?STOPIMM_LEFT?ENGINE
-            CODE    02C4H     0005H     UNIT         ?PR?MOVE_RIGHT?ENGINE
-            CODE    02C9H     0005H     UNIT         ?PR?UNMOVE_RIGHT?ENGINE
-            CODE    02CEH     0005H     UNIT         ?PR?STOP_RIGHT?ENGINE
-            CODE    02D3H     0005H     UNIT         ?PR?STOPIMM_RIGHT?ENGINE
-
-
-BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  11:57:04  PAGE 2
+            CODE    001EH     0146H     UNIT         ?PR?MAIN?MAIN
+            CODE    0164H     008CH     UNIT         ?C_C51STARTUP
+            CODE    01F0H     005BH     UNIT         ?PR?TIMER0_ROUTINE?MAIN
+            CODE    024BH     0046H     UNIT         ?PR?SENSOR?SENSOR
+            CODE    0291H     0037H     UNIT         ?PR?TIMER1_ROUTINE?MAIN
+            CODE    02C8H     001AH     UNIT         ?PR?KEY?KEY
+            CODE    02E2H     0017H     UNIT         ?PR?TIMER0INIT?TIMER0
+            CODE    02F9H     0015H     UNIT         ?PR?TIMER1INIT?TIMER0
+            CODE    030EH     0005H     UNIT         ?PR?STOP_LEFT?ENGINE
+            CODE    0313H     0005H     UNIT         ?PR?STOPIMM_LEFT?ENGINE
+            CODE    0318H     0005H     UNIT         ?PR?MOVE_RIGHT?ENGINE
+            CODE    031DH     0005H     UNIT         ?PR?UNMOVE_RIGHT?ENGINE
+            CODE    0322H     0005H     UNIT         ?PR?STOP_RIGHT?ENGINE
+            CODE    0327H     0005H     UNIT         ?PR?STOPIMM_RIGHT?ENGINE
 
 
 
 OVERLAY MAP OF MODULE:   .\Objects\main (MAIN)
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  12:55:40  PAGE 2
+
+
 
 
 SEGMENT
@@ -94,8 +92,8 @@ SYMBOL TABLE OF MODULE:  .\Objects\main (MAIN)
 
   -------         MODULE        MAIN
   C:0000H         SYMBOL        _ICE_DUMMY_
-  C:0147H         PUBLIC        Timer0_Routine
-  C:023DH         PUBLIC        Timer1_Routine
+  C:01F0H         PUBLIC        Timer0_Routine
+  C:0291H         PUBLIC        Timer1_Routine
   D:0090H         PUBLIC        P1
   D:000AH         PUBLIC        control_flag
   D:000BH         PUBLIC        sensor_state
@@ -119,11 +117,11 @@ SYMBOL TABLE OF MODULE:  .\Objects\main (MAIN)
   C:0024H         LINE#         38
   C:0026H         LINE#         40
   C:0026H         LINE#         41
-BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  11:57:04  PAGE 3
-
-
   C:0026H         LINE#         42
   C:002AH         LINE#         43
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  12:55:40  PAGE 3
+
+
   C:002EH         LINE#         44
   C:0031H         LINE#         45
   C:0034H         LINE#         46
@@ -135,68 +133,68 @@ SYMBOL TABLE OF MODULE:  .\Objects\main (MAIN)
   C:0044H         LINE#         52
   C:0047H         LINE#         53
   C:004CH         LINE#         54
-  C:005DH         LINE#         55
-  C:005DH         LINE#         56
-  C:0062H         LINE#         57
-  C:0073H         LINE#         58
-  C:0073H         LINE#         59
-  C:0078H         LINE#         60
-  C:0089H         LINE#         61
-  C:0089H         LINE#         62
-  C:008EH         LINE#         63
-  C:009FH         LINE#         64
-  C:009FH         LINE#         65
-  C:00A4H         LINE#         66
-  C:00A7H         LINE#         67
-  C:00A9H         LINE#         68
-  C:00A9H         LINE#         69
-  C:00B2H         LINE#         70
-  C:00B5H         LINE#         71
-  C:00B8H         LINE#         72
-  C:00B8H         LINE#         73
-  C:00B8H         LINE#         74
-  C:00B8H         LINE#         75
+  C:0070H         LINE#         55
+  C:0086H         LINE#         56
+  C:0086H         LINE#         57
+  C:008EH         LINE#         58
+  C:00AEH         LINE#         59
+  C:00BFH         LINE#         60
+  C:00BFH         LINE#         61
+  C:00CAH         LINE#         62
+  C:00EAH         LINE#         63
+  C:00FBH         LINE#         64
+  C:00FBH         LINE#         65
+  C:0104H         LINE#         66
+  C:0128H         LINE#         67
+  C:013EH         LINE#         68
+  C:013EH         LINE#         69
+  C:015BH         LINE#         70
+  C:015EH         LINE#         71
+  C:0161H         LINE#         72
+  C:0161H         LINE#         73
+  C:0161H         LINE#         74
+  C:0161H         LINE#         75
   -------         ENDPROC       MAIN
   -------         PROC          TIMER0_ROUTINE
-  C:0147H         LINE#         78
-  C:0164H         LINE#         80
-  C:0167H         LINE#         81
-  C:016AH         LINE#         82
-  C:016FH         LINE#         83
-  C:0178H         LINE#         84
-  C:017BH         LINE#         85
-  C:017EH         LINE#         86
-  C:017EH         LINE#         87
-  C:0184H         LINE#         88
-  C:0187H         LINE#         89
-  C:0187H         LINE#         90
+  C:01F0H         LINE#         79
+  C:020DH         LINE#         81
+  C:0210H         LINE#         82
+  C:0213H         LINE#         83
+  C:0218H         LINE#         84
+  C:0221H         LINE#         85
+  C:0224H         LINE#         86
+  C:0227H         LINE#         87
+  C:0227H         LINE#         88
+  C:022DH         LINE#         89
+  C:0230H         LINE#         90
+  C:0230H         LINE#         91
   -------         ENDPROC       TIMER0_ROUTINE
   -------         PROC          TIMER1_ROUTINE
   -------         DO            
   D:0008H         SYMBOL        pwma_cnt
   D:0009H         SYMBOL        pwmb_cnt
   -------         ENDDO         
-  C:023DH         LINE#         92
-  C:0241H         LINE#         95
-  C:0247H         LINE#         96
-BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  11:57:04  PAGE 4
+  C:0291H         LINE#         93
+  C:0295H         LINE#         96
+  C:029BH         LINE#         97
+  C:02A0H         LINE#         98
+  C:02A6H         LINE#         99
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  12:55:40  PAGE 4
 
 
-  C:024CH         LINE#         97
-  C:0252H         LINE#         98
-  C:0254H         LINE#         99
-  C:0256H         LINE#         100
-  C:0256H         LINE#         101
-  C:0258H         LINE#         102
-  C:0258H         LINE#         103
-  C:025EH         LINE#         104
-  C:0263H         LINE#         105
-  C:0269H         LINE#         106
-  C:026BH         LINE#         107
-  C:026DH         LINE#         108
-  C:026DH         LINE#         109
-  C:026FH         LINE#         110
-  C:026FH         LINE#         111
+  C:02A8H         LINE#         100
+  C:02AAH         LINE#         101
+  C:02AAH         LINE#         102
+  C:02ACH         LINE#         103
+  C:02ACH         LINE#         104
+  C:02B2H         LINE#         105
+  C:02B7H         LINE#         106
+  C:02BDH         LINE#         107
+  C:02BFH         LINE#         108
+  C:02C1H         LINE#         109
+  C:02C1H         LINE#         110
+  C:02C3H         LINE#         111
+  C:02C3H         LINE#         112
   -------         ENDPROC       TIMER1_ROUTINE
   -------         ENDMOD        MAIN
 
@@ -207,9 +205,9 @@ SYMBOL TABLE OF MODULE:  .\Objects\main (MAIN)
   B:00A8H.1       PUBLIC        ET0
   B:00A8H.3       PUBLIC        ET1
   B:0088H.5       PUBLIC        TF0
-  C:028EH         PUBLIC        Timer0Init
+  C:02E2H         PUBLIC        Timer0Init
   B:0088H.7       PUBLIC        TF1
-  C:02A5H         PUBLIC        Timer1Init
+  C:02F9H         PUBLIC        Timer1Init
   D:008CH         PUBLIC        TH0
   D:008DH         PUBLIC        TH1
   D:008AH         PUBLIC        TL0
@@ -219,64 +217,64 @@ SYMBOL TABLE OF MODULE:  .\Objects\main (MAIN)
   B:0088H.4       PUBLIC        TR0
   B:0088H.6       PUBLIC        TR1
   -------         PROC          TIMER0INIT
-  C:028EH         LINE#         3
-  C:028EH         LINE#         4
-  C:028EH         LINE#         5
-  C:0291H         LINE#         6
-  C:0294H         LINE#         7
-  C:0297H         LINE#         8
-  C:029AH         LINE#         9
-  C:029CH         LINE#         10
-  C:029EH         LINE#         11
-  C:02A0H         LINE#         12
-  C:02A2H         LINE#         13
-  C:02A4H         LINE#         14
+  C:02E2H         LINE#         3
+  C:02E2H         LINE#         4
+  C:02E2H         LINE#         5
+  C:02E5H         LINE#         6
+  C:02E8H         LINE#         7
+  C:02EBH         LINE#         8
+  C:02EEH         LINE#         9
+  C:02F0H         LINE#         10
+  C:02F2H         LINE#         11
+  C:02F4H         LINE#         12
+  C:02F6H         LINE#         13
+  C:02F8H         LINE#         14
   -------         ENDPROC       TIMER0INIT
   -------         PROC          TIMER1INIT
-  C:02A5H         LINE#         29
-  C:02A5H         LINE#         30
-  C:02A5H         LINE#         31
-  C:02A8H         LINE#         32
-  C:02ABH         LINE#         33
-  C:02AEH         LINE#         34
-BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  11:57:04  PAGE 5
+  C:02F9H         LINE#         29
+  C:02F9H         LINE#         30
+  C:02F9H         LINE#         31
+  C:02FCH         LINE#         32
+  C:02FFH         LINE#         33
+  C:0302H         LINE#         34
+  C:0305H         LINE#         35
+  C:0307H         LINE#         36
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  12:55:40  PAGE 5
 
 
-  C:02B1H         LINE#         35
-  C:02B3H         LINE#         36
-  C:02B5H         LINE#         37
-  C:02B7H         LINE#         38
-  C:02B9H         LINE#         39
+  C:0309H         LINE#         37
+  C:030BH         LINE#         38
+  C:030DH         LINE#         39
   -------         ENDPROC       TIMER1INIT
   -------         ENDMOD        TIMER0
 
   -------         MODULE        SENSOR
   C:0000H         SYMBOL        _ICE_DUMMY_
   D:00A0H         PUBLIC        P2
-  C:01F7H         PUBLIC        Sensor
+  C:024BH         PUBLIC        Sensor
   -------         PROC          SENSOR
   -------         DO            
   D:0012H         SYMBOL        state
   D:0013H         SYMBOL        sensor_cnt
   D:0007H         SYMBOL        i
   -------         ENDDO         
-  C:01F7H         LINE#         2
-  C:01F7H         LINE#         3
-  C:01F7H         LINE#         7
-  C:01F9H         LINE#         8
-  C:01F9H         LINE#         9
-  C:0207H         LINE#         10
-  C:0214H         LINE#         11
-  C:0214H         LINE#         12
-  C:0221H         LINE#         13
-  C:0221H         LINE#         14
-  C:0223H         LINE#         15
-  C:0223H         LINE#         16
-  C:0229H         LINE#         17
-  C:0236H         LINE#         18
-  C:0236H         LINE#         19
-  C:023AH         LINE#         20
-  C:023CH         LINE#         21
+  C:024BH         LINE#         2
+  C:024BH         LINE#         3
+  C:024BH         LINE#         7
+  C:024DH         LINE#         8
+  C:024DH         LINE#         9
+  C:025BH         LINE#         10
+  C:0268H         LINE#         11
+  C:0268H         LINE#         12
+  C:0275H         LINE#         13
+  C:0275H         LINE#         14
+  C:0277H         LINE#         15
+  C:0277H         LINE#         16
+  C:027DH         LINE#         17
+  C:028AH         LINE#         18
+  C:028AH         LINE#         19
+  C:028EH         LINE#         20
+  C:0290H         LINE#         21
   -------         ENDPROC       SENSOR
   -------         ENDMOD        SENSOR
 
@@ -287,23 +285,23 @@ SYMBOL TABLE OF MODULE:  .\Objects\main (MAIN)
   B:0090H.4       PUBLIC        BIN1
   B:0090H.1       PUBLIC        AIN2
   B:0090H.5       PUBLIC        BIN2
-  C:02D3H         PUBLIC        stopimm_right
-  C:02BFH         PUBLIC        stopimm_left
-  C:02C9H         PUBLIC        unmove_right
+  C:0327H         PUBLIC        stopimm_right
+  C:0313H         PUBLIC        stopimm_left
+  C:031DH         PUBLIC        unmove_right
   C:0013H         PUBLIC        unmove_left
-  C:02C4H         PUBLIC        move_right
+  C:0318H         PUBLIC        move_right
   C:000EH         PUBLIC        move_left
-  C:02CEH         PUBLIC        stop_right
-  C:02BAH         PUBLIC        stop_left
+  C:0322H         PUBLIC        stop_right
+  C:030EH         PUBLIC        stop_left
   -------         PROC          MOVE_LEFT
   C:000EH         LINE#         8
   C:000EH         LINE#         9
   C:0010H         LINE#         10
-BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  11:57:04  PAGE 6
-
-
   C:0012H         LINE#         11
   -------         ENDPROC       MOVE_LEFT
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  12:55:40  PAGE 6
+
+
   -------         PROC          UNMOVE_LEFT
   C:0013H         LINE#         13
   C:0013H         LINE#         14
@@ -311,76 +309,72 @@ SYMBOL TABLE OF MODULE:  .\Objects\main (MAIN)
   C:0017H         LINE#         16
   -------         ENDPROC       UNMOVE_LEFT
   -------         PROC          STOP_LEFT
-  C:02BAH         LINE#         18
-  C:02BAH         LINE#         19
-  C:02BCH         LINE#         20
-  C:02BEH         LINE#         21
+  C:030EH         LINE#         18
+  C:030EH         LINE#         19
+  C:0310H         LINE#         20
+  C:0312H         LINE#         21
   -------         ENDPROC       STOP_LEFT
   -------         PROC          STOPIMM_LEFT
-  C:02BFH         LINE#         23
-  C:02BFH         LINE#         24
-  C:02C1H         LINE#         25
-  C:02C3H         LINE#         26
+  C:0313H         LINE#         23
+  C:0313H         LINE#         24
+  C:0315H         LINE#         25
+  C:0317H         LINE#         26
   -------         ENDPROC       STOPIMM_LEFT
   -------         PROC          MOVE_RIGHT
-  C:02C4H         LINE#         28
-  C:02C4H         LINE#         29
-  C:02C6H         LINE#         30
-  C:02C8H         LINE#         31
+  C:0318H         LINE#         28
+  C:0318H         LINE#         29
+  C:031AH         LINE#         30
+  C:031CH         LINE#         31
   -------         ENDPROC       MOVE_RIGHT
   -------         PROC          UNMOVE_RIGHT
-  C:02C9H         LINE#         33
-  C:02C9H         LINE#         34
-  C:02CBH         LINE#         35
-  C:02CDH         LINE#         36
+  C:031DH         LINE#         33
+  C:031DH         LINE#         34
+  C:031FH         LINE#         35
+  C:0321H         LINE#         36
   -------         ENDPROC       UNMOVE_RIGHT
   -------         PROC          STOP_RIGHT
-  C:02CEH         LINE#         38
-  C:02CEH         LINE#         39
-  C:02D0H         LINE#         40
-  C:02D2H         LINE#         41
+  C:0322H         LINE#         38
+  C:0322H         LINE#         39
+  C:0324H         LINE#         40
+  C:0326H         LINE#         41
   -------         ENDPROC       STOP_RIGHT
   -------         PROC          STOPIMM_RIGHT
-  C:02D3H         LINE#         43
-  C:02D3H         LINE#         44
-  C:02D5H         LINE#         45
-  C:02D7H         LINE#         46
+  C:0327H         LINE#         43
+  C:0327H         LINE#         44
+  C:0329H         LINE#         45
+  C:032BH         LINE#         46
   -------         ENDPROC       STOPIMM_RIGHT
   -------         ENDMOD        ENGINE
 
   -------         MODULE        KEY
   C:0000H         SYMBOL        _ICE_DUMMY_
   B:00B0H.1       PUBLIC        P3_1
-  C:0274H         PUBLIC        Key
+  C:02C8H         PUBLIC        Key
   -------         PROC          KEY
   -------         DO            
   D:0018H         SYMBOL        time
   -------         ENDDO         
-  C:0274H         LINE#         3
-  C:0274H         LINE#         4
-  C:0274H         LINE#         6
-BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  11:57:04  PAGE 7
+  C:02C8H         LINE#         3
+  C:02C8H         LINE#         4
+  C:02C8H         LINE#         6
+  C:02CBH         LINE#         7
+  C:02D2H         LINE#         8
+BL51 BANKED LINKER/LOCATER V6.22                                                      12/26/2026  12:55:40  PAGE 7
 
 
-  C:0277H         LINE#         7
-  C:027EH         LINE#         8
-  C:0280H         LINE#         9
-  C:0282H         LINE#         10
-  C:0282H         LINE#         11
-  C:0285H         LINE#         12
-  C:0288H         LINE#         13
-  C:0288H         LINE#         14
-  C:0288H         LINE#         15
-  C:0288H         LINE#         16
-  C:028BH         LINE#         17
-  C:028BH         LINE#         18
-  C:028DH         LINE#         19
+  C:02D4H         LINE#         9
+  C:02D6H         LINE#         10
+  C:02D6H         LINE#         11
+  C:02D9H         LINE#         12
+  C:02DCH         LINE#         13
+  C:02DCH         LINE#         14
+  C:02DCH         LINE#         15
+  C:02DCH         LINE#         16
+  C:02DFH         LINE#         17
+  C:02DFH         LINE#         18
+  C:02E1H         LINE#         19
   -------         ENDPROC       KEY
   -------         ENDMOD        KEY
-
-  -------         MODULE        ?C?UIDIV
-  C:01A2H         PUBLIC        ?C?UIDIV
-  -------         ENDMOD        ?C?UIDIV
 
 *** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
     SEGMENT: ?PR?UNMOVE_LEFT?ENGINE
@@ -400,5 +394,5 @@ SYMBOL TABLE OF MODULE:  .\Objects\main (MAIN)
 *** WARNING L16: UNCALLED SEGMENT, IGNORED FOR OVERLAY PROCESS
     SEGMENT: ?PR?STOPIMM_RIGHT?ENGINE
 
-Program Size: data=26.0 xdata=0 code=724
+Program Size: data=26.0 xdata=0 code=808
 LINK/LOCATE RUN COMPLETE.  6 WARNING(S),  0 ERROR(S)

@@ -26,7 +26,7 @@ sbit PWMB = P1^6;
 
 unsigned char sensor_state;
 unsigned char mode;
-unsigned char pwma=100,pwmb=100;
+char pwma=100,pwmb=100;
 unsigned char log; 
 unsigned char key_state;
 unsigned char control_cnt,control_flag; 
@@ -50,37 +50,38 @@ void main(void)
 		if (mode==1){
 			if(control_flag==1){
 				control_flag=0;
-				if (sensor_state==1){
-					pwma=(pwma+1)%100;
+				if((sensor_state&1)==0){
+				    if(pwma+3<100){pwma=pwma+3;}else{pwma=100;}
+					if(pwmb-3>0){pwmb=pwmb-3;}else{pwmb=0;}
 				}
-				if (sensor_state==2){
-					pwma=(pwma+99)%100;
+				if(((sensor_state>>1)&1)==0){
+				    if(pwma+1<100){pwma=pwma+1;}else{pwma=100;}
+					if(pwmb-1>0){pwmb=pwmb-1;}else{pwmb=0;}
 				}
-				if (sensor_state==4){
-					pwmb=(pwmb+1)%100;
+				if (((sensor_state>>3)&1)==0){
+				    if(pwmb+1<100){pwmb=pwmb+1;}else{pwmb=100;}
+					if(pwma-1>0){pwma=pwma-1;}else{pwma=0;}
 				}
-				if (sensor_state==8){
-					pwmb=(pwmb+99)%100;
+				if (((sensor_state>>4)&1)==0){
+				    if(pwmb+3<100){pwmb=pwmb+3;}else{pwmb=100;}
+					if(pwma-3>0){pwma=pwma-3;}else{pwma=0;}
 				}
-				if (sensor_state==16){
-					pwma=0;
-					pwmb=0;
-				}
-				if (sensor_state==31){
-					pwma=100;
-					pwmb=100;
+				if(((sensor_state>>3)&1)==1&&((sensor_state>>1)&1)==1&&((sensor_state>>4)&1)==1&&(sensor_state&1)==1){
+				    pwma=30;
+					pwmb=30;
 				}
 			}
 		}
-    }
+	}
 }
+
     
 void Timer0_Routine() interrupt 1
 {
 	TL0 = 0x66;
 	TH0 = 0xFC;	
 	sensor_state=Sensor();
-	if (++control_cnt >= 30) {
+	if (++control_cnt >= 10) {
         control_cnt=0;
         control_flag=1;     
     }
