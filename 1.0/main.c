@@ -29,6 +29,7 @@ unsigned char mode;
 unsigned char pwma=100,pwmb=100;
 unsigned char log; 
 unsigned char key_state;
+unsigned char control_cnt,control_flag; 
 
 void main(void)
 {
@@ -47,45 +48,42 @@ void main(void)
 			}
 		}
 		if (mode==1){
-			if (sensor_state==1&&log>=30){
-				pwma=(pwma+1)%100;
-				log=0;
-			}
-			if (sensor_state==2&&log>=30){
-				pwma=(pwma+99)%100;
-				log=0;
-			}
-			if (sensor_state==4&&log>=30){
-				pwmb=(pwmb+1)%100;
-				log=0;
-			}
-			if (sensor_state==8&&log>=30){
-				pwmb=(pwmb+99)%100;
-				log=0;
-			}
-			if (sensor_state==16&&log>=30){
-				pwma=0;
-				pwmb=0;
-				log=0;
-			}
-			if (sensor_state==31&&log>=30){
-				pwma=100;
-				pwmb=100;
-				log=0;
+			if(control_flag==1){
+				control_flag=0;
+				if (sensor_state==1){
+					pwma=(pwma+1)%100;
+				}
+				if (sensor_state==2){
+					pwma=(pwma+99)%100;
+				}
+				if (sensor_state==4){
+					pwmb=(pwmb+1)%100;
+				}
+				if (sensor_state==8){
+					pwmb=(pwmb+99)%100;
+				}
+				if (sensor_state==16){
+					pwma=0;
+					pwmb=0;
+				}
+				if (sensor_state==31){
+					pwma=100;
+					pwmb=100;
+				}
 			}
 		}
     }
 }
     
-
 void Timer0_Routine() interrupt 1
 {
 	TL0 = 0x66;
 	TH0 = 0xFC;	
 	sensor_state=Sensor();
-	if (log<=100){
-	    log++;
-	}
+	if (++control_cnt >= 30) {
+        control_cnt=0;
+        control_flag=1;     
+    }
 	if (Key()){
 	    key_state=1;
 	}

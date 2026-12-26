@@ -1,4 +1,4 @@
-C51 COMPILER V9.54   MAIN                                                                  12/26/2026 11:44:21 PAGE 1   
+C51 COMPILER V9.54   MAIN                                                                  12/26/2026 11:57:04 PAGE 1   
 
 
 C51 COMPILER V9.54, COMPILATION OF MODULE MAIN
@@ -39,100 +39,98 @@ line level    source
   29          unsigned char pwma=100,pwmb=100;
   30          unsigned char log; 
   31          unsigned char key_state;
-  32          
-  33          void main(void)
-  34          {
-  35   1              Timer0Init();
-  36   1              Timer1Init();
-  37   1              STBY=1;//发动机使能引脚
-  38   1              
-  39   1          while(1)
-  40   1              {
-  41   2                  if(mode==0){
-  42   3                          if (key_state){
-  43   4                                  mode=1;
-  44   4                                      key_state=0;
-  45   4                                      move_left();
-  46   4                          move_right();
-  47   4                              }
-  48   3                      }
-  49   2                      if (mode==1){
-  50   3                              if (sensor_state==1&&log>=30){
-  51   4                                      pwma=(pwma+1)%100;
-  52   4                                      log=0;
-  53   4                              }
-  54   3                              if (sensor_state==2&&log>=30){
-C51 COMPILER V9.54   MAIN                                                                  12/26/2026 11:44:21 PAGE 2   
+  32          unsigned char control_cnt,control_flag; 
+  33          
+  34          void main(void)
+  35          {
+  36   1              Timer0Init();
+  37   1              Timer1Init();
+  38   1              STBY=1;//发动机使能引脚
+  39   1              
+  40   1          while(1)
+  41   1              {
+  42   2                  if(mode==0){
+  43   3                          if (key_state){
+  44   4                                  mode=1;
+  45   4                                      key_state=0;
+  46   4                                      move_left();
+  47   4                          move_right();
+  48   4                              }
+  49   3                      }
+  50   2                      if (mode==1){
+  51   3                              if(control_flag==1){
+  52   4                                      control_flag=0;
+  53   4                                      if (sensor_state==1){
+  54   5                                              pwma=(pwma+1)%100;
+C51 COMPILER V9.54   MAIN                                                                  12/26/2026 11:57:04 PAGE 2   
 
-  55   4                                      pwma=(pwma+99)%100;
-  56   4                                      log=0;
-  57   4                              }
-  58   3                              if (sensor_state==4&&log>=30){
-  59   4                                      pwmb=(pwmb+1)%100;
-  60   4                                      log=0;
-  61   4                              }
-  62   3                              if (sensor_state==8&&log>=30){
-  63   4                                      pwmb=(pwmb+99)%100;
-  64   4                                      log=0;
-  65   4                              }
-  66   3                              if (sensor_state==16&&log>=30){
-  67   4                                      pwma=0;
-  68   4                                      pwmb=0;
-  69   4                                      log=0;
-  70   4                              }
-  71   3                              if (sensor_state==31&&log>=30){
-  72   4                                      pwma=100;
-  73   4                                      pwmb=100;
-  74   4                                      log=0;
-  75   4                              }
-  76   3                      }
-  77   2          }
-  78   1      }
-  79              
-  80          
-  81          void Timer0_Routine() interrupt 1
-  82          {
-  83   1              TL0 = 0x66;
-  84   1              TH0 = 0xFC;     
-  85   1              sensor_state=Sensor();
-  86   1              if (log<=100){
-  87   2                  log++;
-  88   2              }
-  89   1              if (Key()){
-  90   2                  key_state=1;
-  91   2              }
-  92   1      }
-  93          
-  94          void Timer1_Routine(void) interrupt 3 using 1
-  95          {
-  96   1          static unsigned char pwma_cnt,pwmb_cnt;
-  97   1              pwma_cnt+=pwma;
-  98   1              if(pwma_cnt>=100){
-  99   2                  pwma_cnt-=100;
- 100   2                      PWMA=1;
- 101   2              }
- 102   1              else{
- 103   2                  PWMA=0;
- 104   2              }
- 105   1              pwmb_cnt+=pwmb;
- 106   1              if(pwmb_cnt>=100){
- 107   2                  pwmb_cnt-=100;
- 108   2                      PWMB=1;
- 109   2              }
- 110   1              else{
- 111   2                  PWMB=0;
- 112   2              }
- 113   1      }
+  55   5                                      }
+  56   4                                      if (sensor_state==2){
+  57   5                                              pwma=(pwma+99)%100;
+  58   5                                      }
+  59   4                                      if (sensor_state==4){
+  60   5                                              pwmb=(pwmb+1)%100;
+  61   5                                      }
+  62   4                                      if (sensor_state==8){
+  63   5                                              pwmb=(pwmb+99)%100;
+  64   5                                      }
+  65   4                                      if (sensor_state==16){
+  66   5                                              pwma=0;
+  67   5                                              pwmb=0;
+  68   5                                      }
+  69   4                                      if (sensor_state==31){
+  70   5                                              pwma=100;
+  71   5                                              pwmb=100;
+  72   5                                      }
+  73   4                              }
+  74   3                      }
+  75   2          }
+  76   1      }
+  77              
+  78          void Timer0_Routine() interrupt 1
+  79          {
+  80   1              TL0 = 0x66;
+  81   1              TH0 = 0xFC;     
+  82   1              sensor_state=Sensor();
+  83   1              if (++control_cnt >= 30) {
+  84   2              control_cnt=0;
+  85   2              control_flag=1;     
+  86   2          }
+  87   1              if (Key()){
+  88   2                  key_state=1;
+  89   2              }
+  90   1      }
+  91          
+  92          void Timer1_Routine(void) interrupt 3 using 1
+  93          {
+  94   1          static unsigned char pwma_cnt,pwmb_cnt;
+  95   1              pwma_cnt+=pwma;
+  96   1              if(pwma_cnt>=100){
+  97   2                  pwma_cnt-=100;
+  98   2                      PWMA=1;
+  99   2              }
+ 100   1              else{
+ 101   2                  PWMA=0;
+ 102   2              }
+ 103   1              pwmb_cnt+=pwmb;
+ 104   1              if(pwmb_cnt>=100){
+ 105   2                  pwmb_cnt-=100;
+ 106   2                      PWMB=1;
+ 107   2              }
+ 108   1              else{
+ 109   2                  PWMB=0;
+ 110   2              }
+ 111   1      }
 
 
 MODULE INFORMATION:   STATIC OVERLAYABLE
-C51 COMPILER V9.54   MAIN                                                                  12/26/2026 11:44:21 PAGE 3   
-
-   CODE SIZE        =    351    ----
+   CODE SIZE        =    303    ----
    CONSTANT SIZE    =   ----    ----
+C51 COMPILER V9.54   MAIN                                                                  12/26/2026 11:57:04 PAGE 3   
+
    XDATA SIZE       =   ----    ----
    PDATA SIZE       =   ----    ----
-   DATA SIZE        =      8    ----
+   DATA SIZE        =     10    ----
    IDATA SIZE       =   ----    ----
    BIT SIZE         =   ----    ----
 END OF MODULE INFORMATION.
