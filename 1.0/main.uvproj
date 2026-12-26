@@ -370,16 +370,6 @@
               <FilePath>.\main.c</FilePath>
             </File>
             <File>
-              <FileName>Delay.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Delay.c</FilePath>
-            </File>
-            <File>
-              <FileName>Delay.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Delay.h</FilePath>
-            </File>
-            <File>
               <FileName>timer0.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\timer0.c</FilePath>
@@ -400,26 +390,6 @@
               <FilePath>.\sensor.h</FilePath>
             </File>
             <File>
-              <FileName>LCD1602.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\LCD1602.c</FilePath>
-            </File>
-            <File>
-              <FileName>LCD1602.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\LCD1602.h</FilePath>
-            </File>
-            <File>
-              <FileName>keyplus.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\keyplus.c</FilePath>
-            </File>
-            <File>
-              <FileName>keyplus.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\keyplus.h</FilePath>
-            </File>
-            <File>
               <FileName>engine.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\engine.c</FilePath>
@@ -428,6 +398,16 @@
               <FileName>engine.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\engine.h</FilePath>
+            </File>
+            <File>
+              <FileName>key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\key.c</FilePath>
+            </File>
+            <File>
+              <FileName>key.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\key.h</FilePath>
             </File>
           </Files>
         </Group>

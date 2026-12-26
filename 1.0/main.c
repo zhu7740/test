@@ -17,61 +17,78 @@
 #include <REGX52.H>
 #include "sensor.h"
 #include "timer0.h"
-#include "LCD1602.h"
-#include "Delay.h"
-#include "keyplus.h"
 #include "engine.h"
+#include "Key.h"
 
 sbit PWMA = P1^0;
 sbit STBY = P1^3;
 sbit PWMB = P1^6;
 
 unsigned char sensor_state;
+unsigned char mode;
 unsigned char pwma=100,pwmb=100;
+unsigned char log; 
+unsigned char key_state;
 
 void main(void)
 {
 	Timer0Init();
 	Timer1Init();
-	LCD_Init();//ɾ
 	STBY=1;//������ʹ������
-	move_left();
-	move_right();
+	
     while(1)
 	{
-	    if (a[0]==1||a[0]==2){//ɾ
-			pwma++;//ɾ
-			a[0]=0;//ɾ
-		}//ɾ
-		if (a[1]==1||a[1]==2){//ɾ
-			pwma--;//ɾ
-			a[1]=0;//ɾ
-		}//ɾ
-		if (a[2]==1||a[2]==2){//ɾ
-			pwmb++;//ɾ
-			a[2]=0;//ɾ
-		}	//ɾ
-		if (a[3]==1||a[3]==2){//ɾ
-			pwmb--;//ɾ
-			a[3]=0;//ɾ
-		}//ɾ
-		LCD_ShowNum(1,1,sensor_state,2);//ɾ
-		LCD_ShowNum(1,4,a[0],1);//ɾ
-		LCD_ShowNum(1,5,a[1],1);//ɾ
-		LCD_ShowNum(1,6,a[2],1);//ɾ
-		LCD_ShowNum(1,7,a[3],1);//ɾ
-		LCD_ShowNum(2,1,pwma,3);//ɾ
-		LCD_ShowNum(2,5,pwmb,3);//ɾ
-	}
-	
+	    if(mode==0){
+		    if (key_state){
+			    mode=1;
+				key_state=0;
+				move_left();
+	            move_right();
+			}
+		}
+		if (mode==1){
+			if (sensor_state==1&&log>=30){
+				pwma=(pwma+1)%100;
+				log=0;
+			}
+			if (sensor_state==2&&log>=30){
+				pwma=(pwma+99)%100;
+				log=0;
+			}
+			if (sensor_state==4&&log>=30){
+				pwmb=(pwmb+1)%100;
+				log=0;
+			}
+			if (sensor_state==8&&log>=30){
+				pwmb=(pwmb+99)%100;
+				log=0;
+			}
+			if (sensor_state==16&&log>=30){
+				pwma=0;
+				pwmb=0;
+				log=0;
+			}
+			if (sensor_state==31&&log>=30){
+				pwma=100;
+				pwmb=100;
+				log=0;
+			}
+		}
+    }
 }
+    
 
 void Timer0_Routine() interrupt 1
 {
 	TL0 = 0x66;
 	TH0 = 0xFC;	
 	sensor_state=Sensor();
-	Keyplus();//ɾ
+	if (log<=100){
+	    log++;
+	}
+	if (Key()){
+	    key_state=1;
+	}
 }
 
 void Timer1_Routine(void) interrupt 3 using 1
