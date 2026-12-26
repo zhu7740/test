@@ -20,7 +20,7 @@
 #include "LCD1602.h"
 #include "Delay.h"
 #include "keyplus.h"
-#include "ngine.h"
+#include "engine.h"
 
 sbit PWMA = P1^0;
 sbit STBY = P1^3;
@@ -32,60 +32,65 @@ unsigned char pwma=100,pwmb=100;
 void main(void)
 {
 	Timer0Init();
-	LCD_Init();
+	Timer1Init();
+	LCD_Init();//ɾ
 	STBY=1;//������ʹ������
 	move_left();
 	move_right();
     while(1)
 	{
-	    if (a[0]==1||a[0]==2){
-			pwma++;
-			a[0]=0;
-		}
-		if (a[1]==1||a[1]==2){
-			pwma--;
-			a[1]=0;
-		}
-		if (a[2]==1||a[2]==2){
-			pwmb++;
-			a[2]=0;
-		}	
-		if (a[3]==1||a[3]==2){
-			pwmb--;
-			a[3]=0;
-		}
-		LCD_ShowNum(1,1,sensor_state,2);
-		LCD_ShowNum(1,4,a[0],1);
-		LCD_ShowNum(1,5,a[1],1);
-		LCD_ShowNum(1,6,a[2],1);
-		LCD_ShowNum(1,7,a[3],1);
-		LCD_ShowNum(2,1,pwma,3);
-		LCD_ShowNum(2,5,pwmb,3);
+	    if (a[0]==1||a[0]==2){//ɾ
+			pwma++;//ɾ
+			a[0]=0;//ɾ
+		}//ɾ
+		if (a[1]==1||a[1]==2){//ɾ
+			pwma--;//ɾ
+			a[1]=0;//ɾ
+		}//ɾ
+		if (a[2]==1||a[2]==2){//ɾ
+			pwmb++;//ɾ
+			a[2]=0;//ɾ
+		}	//ɾ
+		if (a[3]==1||a[3]==2){//ɾ
+			pwmb--;//ɾ
+			a[3]=0;//ɾ
+		}//ɾ
+		LCD_ShowNum(1,1,sensor_state,2);//ɾ
+		LCD_ShowNum(1,4,a[0],1);//ɾ
+		LCD_ShowNum(1,5,a[1],1);//ɾ
+		LCD_ShowNum(1,6,a[2],1);//ɾ
+		LCD_ShowNum(1,7,a[3],1);//ɾ
+		LCD_ShowNum(2,1,pwma,3);//ɾ
+		LCD_ShowNum(2,5,pwmb,3);//ɾ
 	}
 	
 }
 
 void Timer0_Routine() interrupt 1
 {
-	static unsigned char pwma_cnt,pwmb_cnt;
 	TL0 = 0x66;
 	TH0 = 0xFC;	
 	sensor_state=Sensor();
-	Keyplus();
-	
-	pwma_cnt=(pwma_cnt+1)%100;
-	pwmb_cnt=(pwmb_cnt+1)%100;
-	
-	if (pwma_cnt<pwma){
-	    PWMA=1;
+	Keyplus();//ɾ
+}
+
+void Timer1_Routine(void) interrupt 3 using 1
+{
+    static unsigned char pwma_cnt,pwmb_cnt;
+	pwma_cnt+=pwma;
+	if(pwma_cnt>=100){
+	    pwma_cnt-=100;
+		PWMA=1;
 	}
 	else{
-		PWMA=0;
+	    PWMA=0;
 	}
-	if (pwmb_cnt<pwmb){
-	    PWMB=1;
+	pwmb_cnt+=pwmb;
+	if(pwmb_cnt>=100){
+	    pwmb_cnt-=100;
+		PWMB=1;
 	}
 	else{
-		PWMB=0;
+	    PWMB=0;
 	}
 }

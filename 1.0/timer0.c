@@ -25,3 +25,15 @@ void Timer0_Routine() interrupt 1
 	}
 }
 */
+
+void Timer1Init(void)
+{
+    TMOD &= 0x0F;       // 保留 Timer0 配置
+    TMOD |= 0x20;       // Timer1 模式2：8位自动重装
+    TH1 = 0x48;         // 256 - 184 = 72
+    TL1 = 0x48;         // 约 200μs @11.0592MHz, 12T
+    TF1 = 0;
+    ET1 = 1;
+    PT1 = 1;            // 高优先级，保证 PWM 不被 Sensor 拖慢
+    TR1 = 1;
+}
